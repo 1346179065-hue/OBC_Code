@@ -15,6 +15,7 @@
 
 
 # 忽略编译中间产物
+*.tests
 *.s
 *.i
 *.o
@@ -133,3 +134,4 @@ system/auto-tools/auto-smart/auto-smart
 system/auto-tools/auto-priority/auto-priority
 
 obc_sdk/
+rootfs/

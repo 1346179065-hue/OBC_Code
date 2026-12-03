@@ -32,13 +32,17 @@
 #define CONFIG_IMX6ULL_HEX_KERNEL_ADDR             0x82000000
 #define CONFIG_IMX6ULL_HEX_FDT_ADDR                0x83000000
 
+/* 默认 fdt0 分区：设备树的烧录位置（首次烧录/分区表为空时使用） */
 #define CONFIG_IMX6ULL_FDT_DEVADDR                 0x00080000
+#define CONFIG_IMX6ULL_FDT_SIZE                    0x00080000
+#define CONFIG_IMX6ULL_FDT0_NAME                   "fdt0"
 
 #define CONFIG_IMX6ULL_FDT_NAME                "imx6ull-14x14-evk.dtb"
 
 
 #define CONFIG_IMX6ULL_BOOTARGS_SD                "console=ttymxc0,115200 root=/dev/mmcblk0p2 rootwait rw"
-#define CONFIG_IMX6ULL_BOOTARGS_EMMC           "console=ttymxc0,115200 fbcon=rotate:1 root=/dev/mmcblk1p5 earlyprintk rootwait rw cma=64M"
+#define CONFIG_IMX6ULL_BOOTARGS_EMMC_A           "console=ttymxc0,115200 fbcon=rotate:1 root=/dev/mmcblk1p5 earlyprintk rootwait rw cma=64M"
+#define CONFIG_IMX6ULL_BOOTARGS_EMMC_B           "console=ttymxc0,115200 fbcon=rotate:1 root=/dev/mmcblk1p6 earlyprintk rootwait rw cma=64M"
 
 
 
