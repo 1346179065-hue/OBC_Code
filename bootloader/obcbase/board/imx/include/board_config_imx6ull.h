@@ -21,6 +21,9 @@
 #define CONFIG_IMX6ULL_DEV_SD                   (0)
 #define CONFIG_IMX6ULL_DEV_EMMC                 (1)
 
+#define OBC_SLOT_A                              (0)
+#define OBC_SLOT_B                              (1)
+
 #define CONFIG_IMX6ULL_EMMC_HOST_NAME           "obc-emmc"
 #define CONFIG_IMX6ULL_EMMC_DEV_NAME            "mmcblk1"
 #define CONFIG_FDT_OBC_MMC_NODE                  CONFIG_IMX6ULL_EMMC_HOST_NAME

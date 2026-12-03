@@ -56,7 +56,7 @@ int imx6ull_board_env_init(BOARD_ABILITY_TABLE_T *pstAbi)
 {
     //if (env_read("fdt_addr"))
     {
-        env_set("ipaddr", "192.168.1.100");
+        env_set("ipaddr", "192.168.1.140");
         env_set("netmask", "255.255.255.0");
         env_set("gatewayip", "192.168.1.1");
         env_set("serverip", "192.168.1.102");
