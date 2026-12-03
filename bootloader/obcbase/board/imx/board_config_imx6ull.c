@@ -4,6 +4,7 @@
 #include <board_config_imx6ull.h>
 #include <obc_blk.h>
 #include <asm/global_data.h>
+#include <mmc.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -31,11 +32,31 @@ int imx6ull_board_hw_init(BOARD_ABILITY_TABLE_T *pstAbi)
 
     /* 2# EMMC控制器信息 */
     pstAbi->stBlk.iRdSize = 512;
-#if CURRENT_UBOOT_VERSION >= UBOOT_VERSION(2024, 10, 0)
-    pstAbi->stBlk.pstBlkDev = blk_get_dev("mmc", CONFIG_IMX6ULL_DEV_EMMC);
-#else
-    pstAbi->stBlk.pstBlkDev = mmc_get_blk_desc(find_mmc_device(bootdev));
-#endif
+
+    /*
+     * 注意：必须 mmc_init() 之后 mmc_get_blk_desc() 才有正确的 lba。
+     * 否则 block_dev.lba 为 0，会出现
+     * "MMC: block number 0x401 exceeds max(0x0)"。
+     */
+    {
+        struct mmc *mmc = find_mmc_device(bootdev);
+
+        if (NULL == mmc)
+        {
+            printf("imx6ull_board_hw_init: mmc device %d not found\n", bootdev);
+            pstAbi->stBlk.pstBlkDev = NULL;
+        }
+        else
+        {
+            if (0 != mmc_init(mmc))
+                printf("imx6ull_board_hw_init: mmc_init(%d) failed\n", bootdev);
+
+            /* OBC 分区都在 eMMC 用户数据区（hwpart 0） */
+            blk_select_hwpart_devnum(UCLASS_MMC, bootdev, 0);
+            pstAbi->stBlk.pstBlkDev = mmc_get_blk_desc(mmc);
+        }
+    }
+
     if (NULL == pstAbi->stBlk.pstBlkDev)
         printf("imx6ull_board_hw_init blkdev error\n");
 
